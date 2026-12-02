@@ -1,0 +1,17 @@
+# Each page pairs a design frame with a URL.
+# Use `design:` for a PNG already exported from Figma, or `figma:` to export it on the fly (needs FIGMA_TOKEN).
+defaults:
+  tolerance: 24              # per-channel color difference treated as equal (anti-aliasing, font rendering)
+  max_mismatch_percent: 0.5  # fail the page above this
+  hide: []                   # selectors for dynamic content, e.g. ['.cookie-banner', 'time']
+
+pages:
+  - name: home
+    url: site/index.html
+    design: design/home.png
+
+  # Real-world example:
+  # - name: pricing
+  #   url: https://example.com/pricing
+  #   figma: { file_key: AbCdEf123, node_id: "12:345" }
+  #   hide: ['#chat-widget']

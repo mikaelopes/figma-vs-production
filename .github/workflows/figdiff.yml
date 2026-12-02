@@ -1,0 +1,27 @@
+name: figdiff
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pytest
+      - run: python -m playwright install --with-deps chromium
+      - run: pytest -q
+
+      - name: Run the demo comparison (expected to find 4 planted bugs)
+        run: python -m figdiff.cli demo/figdiff.yaml --out figdiff-output || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figdiff-report
+          path: figdiff-output/
